@@ -45,7 +45,7 @@ export const unidades: Unidade[] = [
     whatsapp: { display: '(53) 99996-3630', e164: '5553999963630' },
     voz: 'A CICLOS+ já faz parte de Pelotas.',
     texto: [
-      'A CICLOS+ Pelotas funciona no Rampa Innovation Hub e é conduzida pela franqueada Bibiana Urdaniz, com a mesma proposta de Porto Alegre: aprender sem provas e sem pressão, em boa companhia.',
+      'A CICLOS+ Pelotas funciona no Rampa Innovation Hub e é conduzida pela franqueada Bibiana Urdaniz, com a mesma proposta de Porto Alegre: aprendizado, conhecimento e socialização.',
       'Uma cidade de casarões, de doces e do Theatro Sete de Abril tem assunto de sobra. Aqui, a programação conversa com Pelotas, com o seu patrimônio e com quem vive nela.',
     ],
     responsavel: 'Bibiana Urdaniz, franqueada',

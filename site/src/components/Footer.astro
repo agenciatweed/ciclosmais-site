@@ -52,6 +52,7 @@ const ano = new Date().getFullYear();
   </div>
   <div class="wrap rodape__base">
     <p>© {ano} CICLOS+. Todos os direitos reservados.</p>
+    <p>Desenvolvido por <a href="https://www.agenciatweed.com.br" target="_blank" rel="noopener">Agência Tweed</a></p>
   </div>
 </footer>
 
@@ -90,7 +91,10 @@ const ano = new Date().getFullYear();
     margin-top: 3.5rem; padding-top: 1.5rem;
     position: relative;
     font-size: 0.95rem;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
   }
+  .rodape__base a { color: var(--on-petrol); }
+  .rodape__base a:hover { color: var(--yellow); }
   .rodape__base::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: rgba(199, 227, 234, 0.25); }
   @media (max-width: 64rem) { .rodape__grade { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 40rem) { .rodape__grade { grid-template-columns: 1fr; } }
