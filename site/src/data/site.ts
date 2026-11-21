@@ -5,8 +5,8 @@ export const site = {
   descriptor: 'Escola Cultural 60+',
   tagline: 'Aprender, conectar, viver!',
   email: 'contato@ciclosmais.com',
-  instagram: 'https://www.instagram.com/ciclos.mais/',
-  instagramHandle: '@ciclos.mais',
+  instagram: 'https://www.instagram.com/ciclosmais/',
+  instagramHandle: '@ciclosmais',
   // PENDENTE: número oficial. O site antigo usa (51) 99343-3639 na Home e (51) 98153-0001 nas páginas internas.
   whatsapp: { display: '(51) 99343-3639', e164: '5551993433639' },
   // Endpoint PHP na Hostinger que envia os formulários por e-mail para contato@ciclosmais.com

@@ -46,7 +46,12 @@ const ano = new Date().getFullYear();
       <h2 class="rodape__titulo">Contato</h2>
       <ul class="rodape__lista">
         <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a></li>
+        <li>
+          <a class="rodape__wa rodape__ig" href={site.instagram} target="_blank" rel="noopener" aria-label={`Instagram da CICLOS+: ${site.instagramHandle}`}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" class="rodape__wa-fone" /></svg>
+            <span>{site.instagramHandle}</span>
+          </a>
+        </li>
       </ul>
     </div>
   </div>
