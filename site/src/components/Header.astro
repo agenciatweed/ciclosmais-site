@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Marca from './Marca.astro';
+import iconeWhatsapp from '../assets/brand/whatsapp.png';
 import { site, whatsappLink } from '../data/site';
 // `landing`: cabeçalho reduzido das landing pages (marca, WhatsApp e um único botão, sem menu).
 interface Props { formNaPagina?: boolean; landing?: { href: string; texto: string; whatsappTexto: string } }
@@ -23,7 +25,7 @@ const atual = (href: string) => (caminho === href || caminho.startsWith(`${href}
     <a class="topo__marca" href="/" aria-label="CICLOS+, página inicial">
       <Marca tipo="wordmark" label={null} />
     </a>
-    <a class="topo__wa topo__wa--landing" href={wa} target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="Falar no WhatsApp"><svg class="topo__wa-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z" /><path d="M9.2 8.6c.2 2.6 2.2 4.9 4.9 5.6l1.2-1.3 1.9.9-.4 1.6c-3.8.3-7.9-3.6-8.3-7.4l1.6-.5.9 1.9z" class="topo__wa-fone" /></svg></a>
+    <a class="topo__wa topo__wa--landing" href={wa} target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="Falar no WhatsApp"><Image class="topo__wa-icone" src={iconeWhatsapp} alt="" width={72} loading="eager" /></a>
     <a class="btn topo__cta topo__cta--landing" href={landing.href}>{landing.texto}</a>
   </div>
 </header>
@@ -40,10 +42,10 @@ const atual = (href: string) => (caminho === href || caminho.startsWith(`${href}
       </ul>
     </nav>
 
-    <a class="topo__wa" href={wa} target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="Falar no WhatsApp"><svg class="topo__wa-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z" /><path d="M9.2 8.6c.2 2.6 2.2 4.9 4.9 5.6l1.2-1.3 1.9.9-.4 1.6c-3.8.3-7.9-3.6-8.3-7.4l1.6-.5.9 1.9z" class="topo__wa-fone" /></svg></a>
+    <a class="topo__wa" href={wa} target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="Falar no WhatsApp"><Image class="topo__wa-icone" src={iconeWhatsapp} alt="" width={72} loading="eager" /></a>
     <a class="btn topo__cta" href={cta}>Quero conhecer</a>
 
-    <a class="topo__wa topo__wa--movel" href={wa} target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="topo__wa-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z" /><path d="M9.2 8.6c.2 2.6 2.2 4.9 4.9 5.6l1.2-1.3 1.9.9-.4 1.6c-3.8.3-7.9-3.6-8.3-7.4l1.6-.5.9 1.9z" class="topo__wa-fone" /></svg></a>
+    <a class="topo__wa topo__wa--movel" href={wa} target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><Image class="topo__wa-icone" src={iconeWhatsapp} alt="" width={72} loading="eager" /></a>
     <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu-movel">
       <span class="topo__menu-linhas" aria-hidden="true"></span>
       <span>Menu</span>
@@ -111,13 +113,15 @@ const atual = (href: string) => (caminho === href || caminho.startsWith(`${href}
 
   .topo__wa {
     display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem;
-    border: 2px solid var(--teal); border-radius: 50%;
-    color: var(--teal-ink); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase;
-    text-decoration: none; flex: none;
+    border-radius: 50%; text-decoration: none; flex: none;
   }
-  .topo__wa:hover { color: var(--petrol); border-color: var(--petrol); background: rgba(26, 210, 147, 0.12); }
-  .topo__wa-icone { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-  .topo__wa-icone .topo__wa-fone { fill: currentColor; stroke: none; }
+  .topo__wa :global(.topo__wa-icone) {
+    width: 2.25rem; height: auto;
+    filter: drop-shadow(0 2px 3px rgba(0, 45, 66, 0.28));
+    transition: transform 0.2s var(--ease-out), filter 0.2s;
+  }
+  .topo__wa:hover :global(.topo__wa-icone) { transform: scale(1.08); filter: drop-shadow(0 3px 5px rgba(0, 45, 66, 0.35)); }
+  .topo__wa:focus-visible { outline: 3px solid var(--petrol); outline-offset: 2px; }
   .topo__wa--movel { display: none; }
   .topo__cta { min-height: 3rem; padding-inline: 1.6rem; font-size: 0.95rem; white-space: nowrap; flex: none; }
 
