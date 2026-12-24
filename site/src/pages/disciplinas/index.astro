@@ -56,6 +56,7 @@ const horarioCurto = (d: (typeof disciplinas)[number]) =>
               {d.subtitulo && <span class="item__sub">{d.subtitulo}</span>}
               <span class="item__frase">{d.frase}</span>
               <span class="item__hora">{horarioCurto(d)}</span>
+              <span class="item__prof">{d.professor.titulo} {d.professor.nome}</span>
             </a>
           </li>
         ))}
@@ -118,6 +119,7 @@ const horarioCurto = (d: (typeof disciplinas)[number]) =>
     margin-top: 0.5rem; justify-self: start;
     font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft);
   }
+  .item__prof { font-size: 1rem; color: var(--teal-ink); }
   .item:hover .item__foto { border-color: var(--yellow); }
   .item:hover .item__foto :global(img) { transform: scale(1.05); }
   .item:hover .item__nome { color: var(--teal-ink); }

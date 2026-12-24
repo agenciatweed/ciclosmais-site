@@ -4,7 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Abertura from '../../components/Abertura.astro';
 import Marca from '../../components/Marca.astro';
 import QueroConhecer from '../../components/QueroConhecer.astro';
-import { disciplinas, comoFunciona, grade, type Disciplina } from '../../data/disciplinas';
+import Semana from '../../components/Semana.astro';
+import { disciplinas, comoFunciona, type Disciplina } from '../../data/disciplinas';
 import { whatsappLink } from '../../data/site';
 import aulaReal from '../../assets/img/Disciplinas Semestrais - IMG_9955-scaled.jpg';
 
@@ -45,6 +46,7 @@ const legendaAula = [fotoAula.legenda, fotoAula.ilustrativa ? 'Imagem ilustrativ
         <div class="sobre-disc__texto">
           {d.texto.map((p) => <p>{p}</p>)}
         </div>
+        <p class="sobre-disc__prof">{d.professor.titulo} {d.professor.nome}</p>
       </div>
       <div>
         <h3 class="sobre-disc__subtitulo">Perguntas que movem a turma</h3>
@@ -62,7 +64,7 @@ const legendaAula = [fotoAula.legenda, fotoAula.ilustrativa ? 'Imagem ilustrativ
       <div>
         <h2 id="funciona-titulo" class="secao__titulo">Quando e como</h2>
         <div class="horario">
-          <p class="horario__rotulo">Em Porto Alegre · grade {grade.periodo}</p>
+          <p class="horario__rotulo">Em Porto Alegre</p>
           <ul class="horario__lista">
             {d.horarios.map((h) => (
               <li>
@@ -71,6 +73,7 @@ const legendaAula = [fotoAula.legenda, fotoAula.ilustrativa ? 'Imagem ilustrativ
               </li>
             ))}
           </ul>
+          <p class="horario__prof">Com {d.professor.titulo === 'Profª.' ? 'a professora' : 'o professor'} <strong>{d.professor.nome}</strong></p>
           <p class="horario__nota">Em Pelotas, a programação é montada para a cidade. <a href="/unidades/pelotas">Veja a unidade Pelotas</a> ou pergunte pelo WhatsApp.</p>
         </div>
         <ul class="fatos funciona__fatos">
@@ -83,6 +86,14 @@ const legendaAula = [fotoAula.legenda, fotoAula.ilustrativa ? 'Imagem ilustrativ
         <Image src={fotoAula.src} alt={fotoAula.alt} widths={[400, 640, 880]} sizes="(max-width: 56rem) 90vw, 36vw" style={fotoAula.pos ? `object-position:${fotoAula.pos}` : undefined} />
         {legendaAula && <figcaption>{legendaAula}</figcaption>}
       </figure>
+    </div>
+  </section>
+
+  <section class="secao secao--petroleo" aria-label="A semana na CICLOS+ Porto Alegre">
+    <div class="wrap">
+      <Semana titulo="A semana em Porto Alegre" nivel="h2" atual={d.slug}>
+        <a class="btn semana-cta" href="#quero-conhecer">Quero conhecer as turmas</a>
+      </Semana>
     </div>
   </section>
 
@@ -103,6 +114,10 @@ const legendaAula = [fotoAula.legenda, fotoAula.ilustrativa ? 'Imagem ilustrativ
   .sobre-disc__grade { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
   .sobre-disc__texto { margin-top: 1.75rem; display: grid; gap: 1.1rem; max-width: 46ch; color: var(--on-petrol-soft); }
   .sobre-disc__texto p:first-child { color: var(--on-petrol); font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem); line-height: 1.55; }
+  .sobre-disc__prof { margin-top: 1.75rem; font-style: italic; font-size: 1.15rem; color: var(--mint); }
+  .horario__prof { margin-top: 0.9rem; font-size: 1.1rem; }
+  .semana-cta { margin-top: 2rem; }
+  .outras { padding-top: clamp(4rem, 8vw, 7rem); }
   .sobre-disc__subtitulo { font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem); color: var(--mint); }
   .perguntas { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid rgba(199, 227, 234, 0.25); }
   .perguntas li {
